@@ -27,9 +27,9 @@ Luego abri `http://localhost:8000` en tu navegador.
 ## Estructura:
 
 ```
+README.md
 vacabot2/
 ├── index.html                      ← Interfaz principal
-├── README.md
 ├── data/
 │   └── vacabot_base_de_datos.xlsx  ← BASE DE DATOS (editá acá)
 ├── css/
