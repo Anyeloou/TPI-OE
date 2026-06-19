@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>VacaBot – TechSol S.A.</title>
+  <link rel="stylesheet" href="css/styles.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">TS</span>
+        <div>
+          <p class="logo-title">TechSol S.A.</p>
+          <p class="logo-sub">Sistema de Gestión de Vacaciones – VacaBot</p>
+        </div>
+      </div>
+      <div id="db-status" class="db-status db-loading">⏳ Cargando base de datos...</div>
+    </div>
+  </header>
+
+  <div id="loading-screen" class="loading-screen">
+    <div class="loading-box">
+      <div class="spinner"></div>
+      <p class="loading-title">Cargando VacaBot</p>
+      <p class="loading-sub">Leyendo base de datos Excel...</p>
+      <p class="loading-file"><code>data/vacabot_base_de_datos.xlsx</code></p>
+    </div>
+  </div>
+
+  <main class="app-main" id="app-main" style="display:none">
+
+    <aside class="sidebar">
+      <h3 class="sidebar-title">Empleados</h3>
+      <div id="emp-list"></div>
+      <div class="sidebar-footer">
+        <p class="sidebar-hint">Datos cargados desde el Excel.<br>Seleccioná un empleado para iniciar.</p>
+      </div>
+    </aside>
+
+    <section class="chat-section">
+      <div class="chat-header">
+        <div class="chat-avatar">VB</div>
+        <div class="chat-header-info">
+          <p class="chat-title">VacaBot</p>
+          <span id="state-label" class="chat-state">Sin actividad</span>
+        </div>
+        <button class="btn-reset" onclick="resetBot()">↺ Reiniciar</button>
+      </div>
+      <div id="messages" class="messages"></div>
+      <div id="quick-btns" class="quick-btns"></div>
+      <div class="input-row">
+        <input id="user-input" type="text" class="text-input"
+               placeholder="Escribí tu mensaje..."
+               onkeydown="if(event.key==='Enter') sendMsg()"/>
+        <button class="btn-send" onclick="sendMsg()">Enviar</button>
+      </div>
+    </section>
+
+    <aside class="db-panel">
+      <h3 class="db-title">Solicitudes registradas</h3>
+      <table class="db-table">
+        <thead><tr><th>Empleado</th><th>Fecha</th><th>Días</th><th>Estado</th></tr></thead>
+        <tbody id="db-body"><tr><td colspan="4" class="db-empty">Sin solicitudes.</td></tr></tbody>
+      </table>
+
+      <h3 class="db-title" style="margin-top:18px">Saldos</h3>
+      <table class="db-table">
+        <thead><tr><th>Empleado</th><th>Disp.</th><th>Tomados</th></tr></thead>
+        <tbody id="saldo-body"></tbody>
+      </table>
+
+      <div class="estado-maquina">
+        <h4 class="estado-title">Máquina de estados</h4>
+        <div id="estado-diagram"></div>
+      </div>
+
+      <div class="excel-info">
+        <h4 class="estado-title">Fuente de datos</h4>
+        <p class="excel-file">📄 <code>data/vacabot_base_de_datos.xlsx</code></p>
+        <p class="excel-hint">Editá el Excel y recargá la página para actualizar los datos.</p>
+      </div>
+    </aside>
+
+  </main>
+
+  <script src="js/excel-loader.js"></script>
+  <script src="js/database.js"></script>
+  <script src="js/bot.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
